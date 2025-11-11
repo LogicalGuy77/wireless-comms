@@ -90,23 +90,6 @@ export default function Home() {
       {/* Main Content */}
       <main className="relative pt-32 px-4">
         <div className="max-w-[1400px] mx-auto">
-          {/* GitHub Stars Button */}
-          <motion.div {...fadeInUp} className="flex justify-center mb-16">
-            <Button
-              variant="outline"
-              className="bg-white/5 backdrop-blur-sm text-white border-white/10 hover:bg-white/10 transition-all duration-300 rounded-full px-6 h-11 group"
-            >
-              <Star className="w-4 h-4 mr-2 group-hover:text-yellow-400 transition-colors duration-300" />
-              <span>Star us on GitHub</span>
-              <motion.span
-                className="ml-2 bg-white/10 px-2 py-0.5 rounded-full text-sm"
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-              >
-                1.2k
-              </motion.span>
-            </Button>
-          </motion.div>
 
           {/* Hero Section */}
           <motion.div {...fadeInUp} className="text-center mb-32">
@@ -313,64 +296,6 @@ export default function Home() {
             initial="initial"
             animate="animate"
           >
-            {[
-              {
-                title: "DronaAI",
-                items: [
-                  { text: "Your digital mentor, supercharged.", href: "#" },
-                ],
-              },
-              {
-                title: "Product",
-                items: [
-                  { text: "Features", href: "#" },
-                  { text: "Pricing", href: "#" },
-                  { text: "FAQ", href: "#" },
-                ],
-              },
-              {
-                title: "Company",
-                items: [
-                  { text: "About", href: "#" },
-                  { text: "Blog", href: "#" },
-                  { text: "Careers", href: "#" },
-                ],
-              },
-              {
-                title: "Connect",
-                items: [
-                  { text: "Twitter", href: "#" },
-                  { text: "LinkedIn", href: "#" },
-                  { text: "GitHub", href: "#" },
-                ],
-              },
-            ].map((column, index) => (
-              <motion.div key={column.title} variants={fadeInUp}>
-                <h3 className="text-lg font-semibold mb-4 text-white">
-                  {column.title}
-                </h3>
-                <ul className="space-y-2">
-                  {column.items.map((item, itemIndex) => (
-                    <motion.li
-                      key={item.text}
-                      whileHover={{ x: 5 }}
-                      transition={{
-                        type: "spring",
-                        stiffness: 400,
-                        damping: 10,
-                      }}
-                    >
-                      <Link
-                        href={item.href}
-                        className="text-white/60 hover:text-white transition-colors duration-200"
-                      >
-                        {item.text}
-                      </Link>
-                    </motion.li>
-                  ))}
-                </ul>
-              </motion.div>
-            ))}
           </motion.div>
           <motion.div
             className="mt-12 pt-8 border-t border-white/10 text-center text-white/60"
@@ -378,7 +303,7 @@ export default function Home() {
             animate={{ opacity: 1 }}
             transition={{ duration: 0.6, delay: 0.8 }}
           >
-            <p>&copy; 2024 DronaAI. All rights reserved.</p>
+            <p>&copy; LNMIIT. Made by Harshit and Shailesh as part of WCOM project.</p>
           </motion.div>
         </div>
       </footer>

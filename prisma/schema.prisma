@@ -3,9 +3,8 @@ generator client {
 }
 
 datasource db {
-  provider     = "mysql"
-  url          = env("DATABASE_URL")
-  relationMode = "prisma"
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
 }
 
 model Account {
@@ -24,7 +23,6 @@ model Account {
   user              User    @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@unique([provider, providerAccountId])
-  @@index([userId], name: "userId")
 }
 
 model Session {
@@ -33,8 +31,6 @@ model Session {
   userId       String
   expires      DateTime
   user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
-
-  @@index([userId], name: "userId")
 }
 
 model User {
@@ -63,8 +59,6 @@ model Unit {
   course          Course             @relation(fields: [courseId], references: [id])
   chapters        Chapter[]
   unitQuizResults UnitQuizResult[]
-
-  @@index([courseId], name: "courseId")
 }
 
 model Chapter {
@@ -78,8 +72,6 @@ model Chapter {
   questions          Question[]
   chapterContent     ChapterContent?
   chapterQuizResults ChapterQuizResult[]
-
-  @@index([unitId], name: "unitId")
 }
 
 model ChapterContent {
@@ -98,8 +90,6 @@ model Question {
   answer    String  @db.VarChar(3000)
   options   String  @db.VarChar(3000)
   chapter   Chapter @relation(fields: [chapterId], references: [id])
-
-  @@index([chapterId], name: "chapterId")
 }
 
 model UserSubscription {
@@ -123,8 +113,6 @@ model UnitQuizResult {
   chapterQuizResults ChapterQuizResult[]
 
   @@unique([userId, unitId])
-  @@index([userId], name: "userId")
-  @@index([unitId], name: "unitId")
 }
 
 model ChapterQuizResult {
@@ -139,5 +127,4 @@ model ChapterQuizResult {
   chapter        Chapter         @relation(fields: [chapterId], references: [id], onDelete: Cascade)
 
   @@unique([unitQuizResultId, chapterId])
-  @@index([chapterId], name: "chapterId")
 }

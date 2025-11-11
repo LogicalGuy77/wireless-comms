@@ -63,16 +63,6 @@ const Navbar = ({ session }: Props) => {
           </motion.div>
 
           <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
-            <Link
-              href="https://github.com/AnonO6/DronaAI"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <Github className="w-5 h-5 text-white/70 hover:text-white transition-colors duration-200" />
-            </Link>
-          </motion.div>
-
-          <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
             <Link href="https://hume-evi-next-js-starter-tau.vercel.app/">
               <Button
                 variant="outline"

@@ -12,7 +12,7 @@ export function Footer() {
             <FooterColumn title="Connect" links={["Twitter", "LinkedIn", "Contact"]} />
           </div>
           <div className="mt-12 pt-8 border-t border-gray-200 text-center text-gray-600">
-            <p>&copy; 2024 Drona.AI. All rights reserved.</p>
+            <p>&copy; Made by Harshit and Shailesh as part of WCOM project.</p>
           </div>
         </div>
       </footer>

@@ -25,8 +25,7 @@ const performanceData = [
 
 const fadeInUp = {
   initial: { opacity: 0, y: 20 },
-  animate: { opacity: 1, y: 0 },
-  transition: { duration: 0.5 }
+  animate: { opacity: 1, y: 0, transition: { duration: 0.5 } }
 }
 
 export default function SettingsPage() {
@@ -34,9 +33,9 @@ export default function SettingsPage() {
   const maxGenerations = 10
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-[#0a0b14] to-[#1a1b2e] text-white p-8">
+    <div className="min-h-screen bg-gradient-to-br from-[#0a0b14] to-[#1a1b2e] text-white pt-20 pb-8 px-4 sm:px-6 lg:px-8">
       <motion.main 
-        className="max-w-6xl mx-auto space-y-8"
+        className="max-w-6xl mx-auto space-y-6 sm:space-y-8"
         initial="initial"
         animate="animate"
         variants={{
@@ -45,7 +44,7 @@ export default function SettingsPage() {
         }}
       >
         <motion.h1 
-          className="text-4xl font-bold mb-8 text-center bg-clip-text text-transparent bg-gradient-to-r from-blue-400 to-purple-400"
+          className="text-2xl sm:text-3xl lg:text-4xl font-bold mb-4 sm:mb-6 lg:mb-8 text-center bg-clip-text text-transparent bg-gradient-to-r from-blue-400 to-purple-400"
           variants={fadeInUp}
         >
           Your Learning Journey with Drona.AI
@@ -54,11 +53,11 @@ export default function SettingsPage() {
         <motion.div variants={fadeInUp}>
           <Card className="bg-[#0f1017] border-[#1e2029] overflow-hidden">
             <CardHeader>
-              <CardTitle className="text-2xl">Created Courses</CardTitle>
-              <CardDescription>Your progress in courses you've created</CardDescription>
+              <CardTitle className="text-xl sm:text-2xl">Created Courses</CardTitle>
+              <CardDescription className="text-sm">Your progress in courses you've created</CardDescription>
             </CardHeader>
             <CardContent>
-              <div className="space-y-6">
+              <div className="space-y-4 sm:space-y-6">
                 {createdCourses.map((course, index) => (
                   <motion.div 
                     key={course.name} 
@@ -67,9 +66,9 @@ export default function SettingsPage() {
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ delay: index * 0.1 }}
                   >
-                    <div className="flex justify-between">
-                      <span className="font-medium">{course.name}</span>
-                      <span className="text-blue-400">{course.units} units</span>
+                    <div className="flex flex-col sm:flex-row sm:justify-between gap-1 sm:gap-0">
+                      <span className="font-medium text-sm sm:text-base">{course.name}</span>
+                      <span className="text-blue-400 text-sm">{course.units} units</span>
                     </div>
                     <Progress value={course.progress} className="w-full h-2" />
                   </motion.div>
@@ -82,8 +81,8 @@ export default function SettingsPage() {
         <motion.div variants={fadeInUp}>
           <Card className="bg-[#0f1017] border-[#1e2029] overflow-hidden">
             <CardHeader>
-              <CardTitle className="text-2xl">Performance Overview</CardTitle>
-              <CardDescription>Your scores across different courses</CardDescription>
+              <CardTitle className="text-xl sm:text-2xl">Performance Overview</CardTitle>
+              <CardDescription className="text-sm">Your scores across different courses</CardDescription>
             </CardHeader>
             <CardContent>
               <ChartContainer
@@ -93,15 +92,22 @@ export default function SettingsPage() {
                     color: "hsl(var(--chart-1))",
                   },
                 }}
-                className="h-[300px]"
+                className="h-[250px] sm:h-[300px] w-full"
               >
                 <ResponsiveContainer width="100%" height="100%">
                   <LineChart data={performanceData}>
                     <CartesianGrid strokeDasharray="3 3" stroke="#1e2029" />
-                    <XAxis dataKey="course" stroke="#6b7280" />
-                    <YAxis stroke="#6b7280" />
+                    <XAxis 
+                      dataKey="course" 
+                      stroke="#6b7280" 
+                      tick={{ fontSize: 12 }}
+                      angle={-15}
+                      textAnchor="end"
+                      height={80}
+                    />
+                    <YAxis stroke="#6b7280" tick={{ fontSize: 12 }} />
                     <ChartTooltip content={<ChartTooltipContent />} />
-                    <Legend />
+                    <Legend wrapperStyle={{ fontSize: '12px' }} />
                     <Line 
                       type="monotone" 
                       dataKey="score" 
@@ -120,18 +126,18 @@ export default function SettingsPage() {
         <motion.div variants={fadeInUp}>
           <Card className="bg-[#0f1017] border-[#1e2029] overflow-hidden">
             <CardHeader>
-              <CardTitle className="text-2xl">Free Generations</CardTitle>
-              <CardDescription>Upgrade to unlock unlimited generations</CardDescription>
+              <CardTitle className="text-xl sm:text-2xl">Free Generations</CardTitle>
+              <CardDescription className="text-sm">Upgrade to unlock unlimited generations</CardDescription>
             </CardHeader>
             <CardContent>
               <div className="space-y-4">
                 <Progress value={(freeGenerations / maxGenerations) * 100} className="w-full h-2" />
-                <div className="flex justify-between items-center">
-                  <span className="text-lg">{freeGenerations} / {maxGenerations} Free Generations</span>
+                <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-3 sm:gap-0">
+                  <span className="text-base sm:text-lg">{freeGenerations} / {maxGenerations} Free Generations</span>
                   <Button 
                     variant="outline" 
                     size="lg" 
-                    className="bg-blue-500 hover:bg-blue-600 text-white border-none"
+                    className="bg-blue-500 hover:bg-blue-600 text-white border-none w-full sm:w-auto"
                   >
                     Upgrade
                     <Zap className="ml-2 h-5 w-5" />

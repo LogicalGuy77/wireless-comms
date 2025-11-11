@@ -7,7 +7,7 @@ import { createGoogleGenerativeAI } from '@ai-sdk/google'
 const google = createGoogleGenerativeAI({
   apiKey : process.env.GOOGLE_API_KEY,
 })
-const gemini= google('gemini-1.5-pro-latest' , {
+const gemini= google('gemini-2.5-flash' , {
   structuredOutputs: false
 });
 
